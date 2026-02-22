@@ -2,8 +2,13 @@
 import sys
 from pathlib import Path
 
+# Añadir src al path para encontrar el paquete app
+project_root = Path(__file__).parent
+src_path = project_root / "src"
+sys.path.insert(0, str(src_path))
+
 # Si existe ./packages (instalación local), añadirlo al path
-packages = Path(__file__).parent / "packages"
+packages = project_root / "packages"
 if packages.exists():
     sys.path.insert(0, str(packages))
 

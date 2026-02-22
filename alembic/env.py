@@ -1,4 +1,12 @@
 """Configuración de Alembic para migraciones."""
+import sys
+from pathlib import Path
+
+# Añadir src al path para encontrar el paquete app
+project_root = Path(__file__).parent.parent
+src_path = project_root / "src"
+sys.path.insert(0, str(src_path))
+
 from logging.config import fileConfig
 
 from alembic import context
