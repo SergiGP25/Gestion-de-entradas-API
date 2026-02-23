@@ -3,10 +3,11 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_db, get_sucursal_use_case
+from app.api.v1.deps import get_current_user
 from app.application.dtos.sucursal import SucursalCreate, SucursalResponse, SucursalUpdate
 from app.application.use_cases.sucursal_use_case import SucursalUseCase
 
-router = APIRouter(prefix="/sucursales", tags=["Sucursales"])
+router = APIRouter(prefix="/sucursales", tags=["Sucursales"], dependencies=[Depends(get_current_user)])
 
 
 def _get_use_case(db: Session = Depends(get_db)) -> SucursalUseCase:

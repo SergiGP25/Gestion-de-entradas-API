@@ -3,10 +3,11 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_db, get_aspirante_use_case
+from app.api.v1.deps import get_current_user
 from app.application.dtos.aspirante import AspiranteCreate, AspiranteResponse, AspiranteUpdate
 from app.application.use_cases.aspirante_use_case import AspiranteUseCase
 
-router = APIRouter(prefix="/aspirantes", tags=["Aspirantes"])
+router = APIRouter(prefix="/aspirantes", tags=["Aspirantes"], dependencies=[Depends(get_current_user)])
 
 
 def _get_use_case(db: Session = Depends(get_db)) -> AspiranteUseCase:

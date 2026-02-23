@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_db, get_registro_use_case
+from app.api.v1.deps import get_current_user
 from app.application.dtos.registro import (
     RegistroCreate,
     RegistroDetailResponse,
@@ -11,7 +12,7 @@ from app.application.dtos.registro import (
 )
 from app.application.use_cases.registro_use_case import RegistroUseCase
 
-router = APIRouter(prefix="/registros", tags=["Registros"])
+router = APIRouter(prefix="/registros", tags=["Registros"], dependencies=[Depends(get_current_user)])
 
 
 def _get_use_case(db: Session = Depends(get_db)) -> RegistroUseCase:

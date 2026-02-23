@@ -3,9 +3,11 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_db, get_marca_use_case
+from app.api.v1.deps import get_current_user
 from app.application.dtos.marca import MarcaCreate, MarcaResponse, MarcaUpdate
 from app.application.use_cases.marca_use_case import MarcaUseCase
-router = APIRouter(prefix="/marcas", tags=["Marcas"])
+
+router = APIRouter(prefix="/marcas", tags=["Marcas"], dependencies=[Depends(get_current_user)])
 
 
 def _get_use_case(db: Session = Depends(get_db)) -> MarcaUseCase:
